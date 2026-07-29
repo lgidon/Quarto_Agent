@@ -1,0 +1,32 @@
+# Quarto Local AI Agent Configuration File
+
+[api]
+# The endpoint of your local LLM server (e.g., Go TUI host, llamafile, Ollama)
+url = "http://127.0.0.1:8080/v1/chat/completions"
+
+# The identifier of the local model you want to query
+model_name = "qwen2.5-7b-instruct"
+
+# HTTP request timeout in seconds
+timeout = 45
+
+# LLM sampling parameters (low temperature keeps JSON structure strict)
+temperature = 0.1
+top_p = 0.9
+
+[logging]
+# The path to your output debug log file
+log_file = "quarto_debug.log"
+
+# Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+log_level = "ERROR"
+
+# File mode: 'w' to overwrite on startup, 'a' to append history
+log_file_mode = "w"
+
+# Maximum log history lines kept in the TUI RichLog widget
+tui_max_lines = 200
+
+[system]
+# Max thread pool workers allocated for handling non-blocking background tasks
+max_worker_threads = 4

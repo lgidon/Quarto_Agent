@@ -160,7 +160,7 @@ def play_match(p1: BaseAgent, p2: BaseAgent):
 
 if __name__ == "__main__":
     # POC Testing: Human vs Local LLM
-    llm = LLMQuartoAgent(api_url='http://127.0.0.1:8080/v1/chat/completions',model_name=" qwen2.5-coder-3b-instruct-q4_k_m")  # Replace with your local model
+    llm = LLMQuartoAgent()  
     
     # player1 = HumanCLIAgent("Human (Player 1)")
     player1 = LLMAgentAdapter("Fake Human (Player 1)", llm)

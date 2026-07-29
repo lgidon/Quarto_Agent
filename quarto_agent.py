@@ -3,7 +3,7 @@ import requests
 import re
 from typing import Tuple, Optional, Dict, Any
 from quarto_game import QuartoGame
-from utils import piece_to_string, piece_to_binary_str, logger
+from utils import piece_to_string, piece_to_binary_str, logger, config
 
 
 PLACEMENT_SYSTEM_PROMPT = """You are an expert AI agent playing the board game Quarto!. Your ONLY goal right now is to PLACE the piece assigned to you onto the 4x4 grid.
@@ -67,9 +67,9 @@ CRITICAL: "next_piece" MUST BE A PLAIN INTEGER (0-15). DO NOT WRITE "Piece 4" or
 
 
 class LLMQuartoAgent:
-    def __init__(self, api_url: str = "http://localhost:11434/v1/chat/completions", model_name: str = "llama3"):
-        self.api_url = api_url
-        self.model_name = model_name
+    def __init__(self):
+        self.api_url = config["api"]["url"]
+        self.model_name = config["api"]["model_name"]
 
     def _call_llm(self, system_prompt: str, user_prompt: str) -> dict:
         """Helper to post request and parse JSON safely."""
@@ -79,11 +79,11 @@ class LLMQuartoAgent:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
-            "temperature": 0.1,
+            "temperature": config["api"]["temperature"],
             "response_format": {"type": "json_object"}
         }
 
-        response = requests.post(self.api_url, json=payload, timeout=20)
+        response = requests.post(self.api_url, json=payload, timeout=config["api"]["timeout"])
         response.raise_for_status()
         raw_content = response.json()["choices"][0]["message"]["content"]
 
