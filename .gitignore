@@ -299,3 +299,4 @@ marimo/\_lsp/
 .streamlit/secrets.toml
 
 \_pycache\_\*
+*.log

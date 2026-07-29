@@ -50,6 +50,7 @@ class HumanCLIAgent(BaseAgent):
             except ValueError:
                 print("Invalid format. Use row,col format (e.g., 0,3).")
 
+        # render_board(game)
         # 2. Get next piece to pass (None if last turn)
         if not game.remaining_pieces:
             return pos, None
@@ -161,7 +162,8 @@ if __name__ == "__main__":
     # POC Testing: Human vs Local LLM
     llm = LLMQuartoAgent(api_url='http://127.0.0.1:8080/v1/chat/completions',model_name=" qwen2.5-coder-3b-instruct-q4_k_m")  # Replace with your local model
     
-    player1 = HumanCLIAgent("Human (Player 1)")
+    # player1 = HumanCLIAgent("Human (Player 1)")
+    player1 = LLMAgentAdapter("Fake Human (Player 1)", llm)
     player2 = LLMAgentAdapter("Ollama AI (Player 2)", llm)
 
     play_match(player1, player2)
